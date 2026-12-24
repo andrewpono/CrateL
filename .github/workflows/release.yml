@@ -1,0 +1,29 @@
+name: Release
+
+# Pushing a tag such as v1.0.0 builds cratel.exe and publishes a GitHub Release with it.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      # The same script builds a release locally; -Tag makes it fail if the tag
+      # doesn't match the Cargo.toml version.
+      - name: Build and package
+        shell: pwsh
+        run: ./scripts/release.ps1 -Tag "${{ github.ref_name }}"
+      - name: Publish release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "${{ github.ref_name }}" "target/dist/cratel-${{ github.ref_name }}-windows-x64.zip" --title "CrateL ${{ github.ref_name }}" --generate-notes

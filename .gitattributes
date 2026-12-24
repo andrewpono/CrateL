@@ -1,0 +1,7 @@
+# Text files are stored and checked out with LF, whatever core.autocrlf says.
+* text=auto eol=lf
+
+# Binary assets: no line-ending conversion or text diffs.
+*.png binary
+*.ico binary
+*.icns binary

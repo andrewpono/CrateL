@@ -1,0 +1,7 @@
+{
+    "rust-analyzer.check.command": "check",
+    "rust-analyzer.cargo.features": "all",
+    "terminal.integrated.env.windows": {
+        "PATH": "${env:USERPROFILE}\\.cargo\\bin;${env:PATH}"
+    }
+}

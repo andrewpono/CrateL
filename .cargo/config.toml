@@ -1,0 +1,5 @@
+# Link the C runtime statically, so cratel.exe doesn't need VCRUNTIME140.dll
+# (the Visual C++ Redistributable) on the target machine; a clean Windows
+# (e.g. Windows Sandbox) runs it as is.
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static"]
