@@ -828,7 +828,12 @@ mod tests {
             crate::platform::current::init_com();
             let link = dir.join("Notes.lnk");
             crate::platform::current::create_shortcut(&plain, &link).unwrap();
-            assert_eq!(path_to_copy(&link), plain.display().to_string());
+            // Compared resolved: %TEMP% may be a short 8.3 path (CI runners), and
+            // Windows hands back the long one from the shortcut.
+            assert_eq!(
+                fs::canonicalize(path_to_copy(&link)).unwrap(),
+                fs::canonicalize(&plain).unwrap()
+            );
         }
 
         let _ = fs::remove_dir_all(&dir);

@@ -791,7 +791,12 @@ mod tests {
 
         assert!(link.exists());
         assert!(fs::metadata(&link).unwrap().len() > 0);
-        assert_eq!(shortcut_path(&link).as_deref(), Some(target.as_path()));
+        // Compared resolved: %TEMP% may be a short 8.3 path (CI runners), and
+        // Windows hands back the long one from the shortcut.
+        assert_eq!(
+            shortcut_path(&link).map(|p| fs::canonicalize(p).unwrap()),
+            Some(fs::canonicalize(&target).unwrap())
+        );
         assert_eq!(shortcut_path(&target), None);
 
         let _ = fs::remove_dir_all(&dir);
